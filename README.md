@@ -11,6 +11,8 @@ A comprehensive guide to guaranteeing LLM output quality through evaluations, te
 - [4. Putting It All Together](#4-putting-it-all-together)
 - [Further Reading](#further-reading)
 
+**See also:** [How DSPy Fits Into LLM Quality Assurance](DSPY_GUIDE.md) — a companion guide on using DSPy's programmatic framework for evals, test beds, and guardrails.
+
 ---
 
 ## Overview
