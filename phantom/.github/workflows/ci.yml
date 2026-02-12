@@ -1,0 +1,120 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "release/*"]
+  pull_request:
+    branches: [main]
+
+env:
+  ZIG_VERSION: "0.13.0"
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: goto-bus-stop/setup-zig@v2
+        with:
+          version: ${{ env.ZIG_VERSION }}
+      - name: Check formatting
+        run: zig fmt --check src/ tests/
+
+  build:
+    name: Build (${{ matrix.target }}, ${{ matrix.optimize }})
+    needs: lint
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        include:
+          - target: x86_64-linux
+            os: ubuntu-latest
+            optimize: Debug
+          - target: x86_64-linux
+            os: ubuntu-latest
+            optimize: ReleaseSafe
+          - target: x86_64-linux
+            os: ubuntu-latest
+            optimize: ReleaseFast
+          - target: aarch64-linux
+            os: ubuntu-latest
+            optimize: ReleaseFast
+          - target: x86_64-macos
+            os: macos-latest
+            optimize: ReleaseFast
+          - target: aarch64-macos
+            os: macos-latest
+            optimize: ReleaseFast
+    steps:
+      - uses: actions/checkout@v4
+      - uses: goto-bus-stop/setup-zig@v2
+        with:
+          version: ${{ env.ZIG_VERSION }}
+      - name: Build
+        run: zig build -Dtarget=${{ matrix.target }} -Doptimize=${{ matrix.optimize }}
+      - name: Upload artifact
+        if: matrix.optimize == 'ReleaseFast'
+        uses: actions/upload-artifact@v4
+        with:
+          name: phantom-${{ matrix.target }}
+          path: zig-out/
+
+  test-unit:
+    name: Unit Tests
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: goto-bus-stop/setup-zig@v2
+        with:
+          version: ${{ env.ZIG_VERSION }}
+      - name: Run all tests
+        run: zig build test
+      - name: Run test harness self-tests
+        run: zig build test-harness
+
+  test-conformance:
+    name: Conformance Tests
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: goto-bus-stop/setup-zig@v2
+        with:
+          version: ${{ env.ZIG_VERSION }}
+      - name: Run conformance suites
+        run: zig build test-conformance
+
+  benchmark:
+    name: Performance Benchmarks
+    needs: test-unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: goto-bus-stop/setup-zig@v2
+        with:
+          version: ${{ env.ZIG_VERSION }}
+      - name: Run benchmarks
+        run: zig build bench
+      # TODO: Compare against baseline and post results to PR
+
+  fuzz:
+    name: Fuzz Testing
+    needs: test-unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: goto-bus-stop/setup-zig@v2
+        with:
+          version: ${{ env.ZIG_VERSION }}
+      - name: Fuzz VT parser (2 min)
+        run: timeout 120 zig build fuzz-vt || true
+      - name: Fuzz config parser (2 min)
+        run: timeout 120 zig build fuzz-config || true

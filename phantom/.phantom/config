@@ -1,0 +1,8 @@
+# Phantom project-level configuration
+# This overrides ~/.config/phantom/config for this project.
+
+# Use the default model
+# model = claude-sonnet-4-5-20250929
+
+# Permissions for this project
+default-permission = ask
