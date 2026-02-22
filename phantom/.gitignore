@@ -1,0 +1,32 @@
+# Zig build artifacts
+zig-out/
+zig-cache/
+.zig-cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Secrets — never commit
+.env
+*.pem
+*.key
+credentials.json
+
+# Test artifacts
+tests/performance/regressions/*.json
+tests/fuzz/corpus/crashes/
+
+# Build artifacts
+phantom
+libphantom.so
+libphantom.dylib
+libphantom.a
+phantom.h

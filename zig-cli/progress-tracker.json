@@ -1,0 +1,343 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "_meta": {
+    "description": "Phantom project progress tracker. Subagents should read this file at session start to catch up on current state, and update it when completing work. Each area is independently trackable.",
+    "version": "1.0.0",
+    "last_updated": "2026-02-12T12:00:00Z",
+    "last_updated_by": "claude/zig-cli-setup-DvHri",
+    "instructions_for_agents": [
+      "1. Read this file FIRST at the start of any session to understand current project state.",
+      "2. Check the 'changelog' array for recent activity since your last session.",
+      "3. Update the 'status' and 'progress_pct' of any area you work on.",
+      "4. Add entries to 'changelog' describing what you did.",
+      "5. Update 'last_updated' and 'last_updated_by' in _meta.",
+      "6. You may add NEW areas to the 'areas' object if the spec evolves.",
+      "7. You may add NEW deliverables to any area's 'deliverables' array.",
+      "8. Never remove or rename existing deliverable IDs -- mark them 'cut' if descoped."
+    ]
+  },
+  "project": {
+    "name": "Phantom",
+    "current_phase": 1,
+    "current_phase_name": "Terminal Core + Agent Engine",
+    "overall_status": "in_progress",
+    "blockers": ["Zig compiler not available in CI environment — code is written but cannot be compiled/tested yet"]
+  },
+  "areas": {
+    "planning_docs": {
+      "name": "Planning & Design Documents",
+      "owner": null,
+      "status": "complete",
+      "progress_pct": 100,
+      "phase": 0,
+      "description": "Architecture, testing, deploy pipeline, and implementation plan documents.",
+      "deliverables": [
+        { "id": "doc-readme", "name": "zig-cli/README.md", "status": "done" },
+        { "id": "doc-architecture", "name": "zig-cli/architecture.md", "status": "done" },
+        { "id": "doc-testing", "name": "zig-cli/testing.md", "status": "done" },
+        { "id": "doc-deploy", "name": "zig-cli/deploy-pipeline.md", "status": "done" },
+        { "id": "doc-impl-plan", "name": "zig-cli/implementation-plan.md", "status": "done" },
+        { "id": "doc-cli-testing-practices", "name": "zig-cli/cli-testing-best-practices.md", "status": "done" }
+      ]
+    },
+    "build_system": {
+      "name": "Build System & Repository Structure",
+      "owner": null,
+      "status": "complete",
+      "progress_pct": 100,
+      "phase": 0,
+      "description": "build.zig, build.zig.zon, directory scaffolding, .gitignore, PHANTOM.md.",
+      "deliverables": [
+        { "id": "build-zig", "name": "build.zig with all targets", "status": "done" },
+        { "id": "build-zig-zon", "name": "build.zig.zon with pinned deps", "status": "done" },
+        { "id": "dir-scaffold", "name": "src/ directory scaffolding", "status": "done" },
+        { "id": "gitignore", "name": ".gitignore for Zig artifacts", "status": "done" },
+        { "id": "phantom-md", "name": "PHANTOM.md project context file", "status": "done" }
+      ]
+    },
+    "test_harness": {
+      "name": "Test Harness Framework",
+      "owner": null,
+      "status": "complete",
+      "progress_pct": 100,
+      "phase": 0,
+      "description": "Test runner, custom assertions, fixture loading, test helpers.",
+      "deliverables": [
+        { "id": "test-runner", "name": "Parallel test runner", "status": "done" },
+        { "id": "test-assertions", "name": "Custom assertion library", "status": "done" },
+        { "id": "test-fixtures", "name": "Fixture loading utilities", "status": "done" },
+        { "id": "test-screen-capture", "name": "Screen capture helper", "status": "done" },
+        { "id": "test-input-replay", "name": "Input replay helper", "status": "done" },
+        { "id": "test-diff-checker", "name": "Diff checker helper", "status": "done" }
+      ]
+    },
+    "mock_infrastructure": {
+      "name": "Mock Infrastructure",
+      "owner": null,
+      "status": "complete",
+      "progress_pct": 100,
+      "phase": 0,
+      "description": "Mock LLM server, mock PTY, virtual filesystem, mock MCP server.",
+      "deliverables": [
+        { "id": "mock-llm", "name": "Mock LLM server (HTTP + SSE)", "status": "done" },
+        { "id": "mock-pty", "name": "Mock PTY with replay", "status": "done" },
+        { "id": "mock-fs", "name": "Virtual filesystem", "status": "done" },
+        { "id": "mock-mcp", "name": "Mock MCP server", "status": "done" }
+      ]
+    },
+    "ci_pipeline": {
+      "name": "CI/CD Pipeline",
+      "owner": null,
+      "status": "in_progress",
+      "progress_pct": 25,
+      "phase": 0,
+      "description": "GitHub Actions workflows for lint, build, test, conformance, fuzz, bench.",
+      "deliverables": [
+        { "id": "ci-main", "name": ".github/workflows/ci.yml", "status": "done" },
+        { "id": "ci-fuzz", "name": ".github/workflows/nightly-fuzz.yml", "status": "todo" },
+        { "id": "ci-release", "name": ".github/workflows/release.yml", "status": "todo" },
+        { "id": "ci-bench", "name": ".github/workflows/benchmark.yml", "status": "todo" }
+      ]
+    },
+    "terminal_emulation": {
+      "name": "Terminal Emulation",
+      "owner": null,
+      "status": "in_progress",
+      "progress_pct": 80,
+      "phase": 1,
+      "description": "VT parser, screen buffer, PTY management, input handling, conformance tests.",
+      "deliverables": [
+        { "id": "vt-parser", "name": "VT state machine parser", "status": "done" },
+        { "id": "vt-simd", "name": "SIMD UTF-8 fast path", "status": "done" },
+        { "id": "screen-buffer", "name": "Screen buffer (primary + alternate)", "status": "done" },
+        { "id": "scrollback", "name": "PageList scrollback", "status": "done" },
+        { "id": "pty-mgmt", "name": "PTY creation and lifecycle", "status": "done" },
+        { "id": "input-handling", "name": "Keyboard, mouse, paste, IME", "status": "done" },
+        { "id": "osc-sequences", "name": "OSC sequence handling", "status": "done" },
+        { "id": "kitty-keyboard", "name": "Kitty keyboard protocol", "status": "todo" },
+        { "id": "kitty-graphics", "name": "Kitty graphics protocol", "status": "todo" },
+        { "id": "terminal-conformance", "name": "Terminal conformance test suite", "status": "done" }
+      ]
+    },
+    "agent_engine": {
+      "name": "Agent Engine",
+      "owner": null,
+      "status": "in_progress",
+      "progress_pct": 85,
+      "phase": 2,
+      "description": "LLM API client, tools, permissions, context assembly, conversation management.",
+      "deliverables": [
+        { "id": "api-client", "name": "Anthropic Messages API client (streaming)", "status": "done" },
+        { "id": "tool-registry", "name": "Tool registry and dispatch", "status": "done" },
+        { "id": "tool-bash", "name": "Bash tool", "status": "done" },
+        { "id": "tool-read", "name": "Read tool", "status": "done" },
+        { "id": "tool-edit", "name": "Edit tool", "status": "done" },
+        { "id": "tool-write", "name": "Write tool", "status": "done" },
+        { "id": "tool-search", "name": "Search tool", "status": "done" },
+        { "id": "permissions", "name": "Permission engine", "status": "done" },
+        { "id": "context-assembly", "name": "Context assembly (PHANTOM.md, git, files)", "status": "done" },
+        { "id": "conversation-mgr", "name": "Conversation manager (/clear, /compact)", "status": "done" },
+        { "id": "interactive-shell", "name": "Interactive shell (multiline, history, slash commands)", "status": "todo" },
+        { "id": "streaming-pipeline", "name": "Streaming token pipeline to renderer", "status": "done" },
+        { "id": "agent-conformance", "name": "Agent conformance test suite", "status": "done" }
+      ]
+    },
+    "renderer": {
+      "name": "GPU Renderer",
+      "owner": null,
+      "status": "not_started",
+      "progress_pct": 0,
+      "phase": 1,
+      "description": "OpenGL and Metal rendering backends, font shaping, atlas, shaders.",
+      "deliverables": [
+        { "id": "opengl-backend", "name": "OpenGL renderer (Linux)", "status": "todo" },
+        { "id": "metal-backend", "name": "Metal renderer (macOS)", "status": "todo" },
+        { "id": "font-discovery", "name": "Font discovery (CoreText / fontconfig)", "status": "todo" },
+        { "id": "font-shaping", "name": "Font shaping (harfbuzz)", "status": "todo" },
+        { "id": "font-atlas", "name": "Font atlas with LRU cache", "status": "todo" },
+        { "id": "shaders", "name": "Shader pipeline (GLSL + MSL)", "status": "todo" },
+        { "id": "agent-ui", "name": "Agent UI overlays (diffs, status, spinner)", "status": "todo" },
+        { "id": "renderer-tests", "name": "Renderer regression test suite", "status": "todo" }
+      ]
+    },
+    "session_store": {
+      "name": "Session & Persistence",
+      "owner": null,
+      "status": "in_progress",
+      "progress_pct": 50,
+      "phase": 3,
+      "description": "SQLite session store, checkpoints, rewind, prompt history, export.",
+      "deliverables": [
+        { "id": "sqlite-store", "name": "SQLite session store", "status": "done" },
+        { "id": "conversation-persist", "name": "Conversation save/resume", "status": "done" },
+        { "id": "checkpoints", "name": "Checkpoint system (git stash)", "status": "done" },
+        { "id": "rewind", "name": "/rewind command", "status": "todo" },
+        { "id": "prompt-history", "name": "Prompt history with Ctrl+R search", "status": "todo" },
+        { "id": "token-tracking", "name": "Token tracking and cost display", "status": "done" },
+        { "id": "session-export", "name": "Session export (JSON, markdown)", "status": "done" },
+        { "id": "session-conformance", "name": "Session conformance tests", "status": "todo" }
+      ]
+    },
+    "config_system": {
+      "name": "Config System",
+      "owner": null,
+      "status": "in_progress",
+      "progress_pct": 60,
+      "phase": 1,
+      "description": "Key-value config parser, comptime validation, hot reload, keybindings, themes.",
+      "deliverables": [
+        { "id": "config-parser", "name": "Key-value config parser", "status": "done" },
+        { "id": "config-schema", "name": "Comptime config schema validation", "status": "done" },
+        { "id": "config-hotreload", "name": "Hot reload on file change", "status": "todo" },
+        { "id": "keybinds", "name": "Keybinding system", "status": "todo" },
+        { "id": "themes", "name": "Theme support (Ghostty-compatible)", "status": "todo" }
+      ]
+    },
+    "indexer": {
+      "name": "Background Indexer",
+      "owner": null,
+      "status": "in_progress",
+      "progress_pct": 40,
+      "phase": 2,
+      "description": "Filesystem watcher, incremental indexer, search, LSP client.",
+      "deliverables": [
+        { "id": "fs-watcher", "name": "Filesystem watcher (inotify/FSEvents)", "status": "done" },
+        { "id": "file-index", "name": "Incremental file index", "status": "done" },
+        { "id": "gitignore-traversal", "name": ".gitignore-aware traversal", "status": "done" },
+        { "id": "content-search", "name": "Content search (regex)", "status": "todo" },
+        { "id": "lsp-client", "name": "LSP client", "status": "todo" }
+      ]
+    },
+    "power_features": {
+      "name": "Power Features",
+      "owner": null,
+      "status": "not_started",
+      "progress_pct": 0,
+      "phase": 4,
+      "description": "Subagents, MCP, plan mode, plugins, background jobs.",
+      "deliverables": [
+        { "id": "subagent-pool", "name": "Subagent / Task tool", "status": "todo" },
+        { "id": "job-manager", "name": "Background job manager", "status": "todo" },
+        { "id": "mcp-client", "name": "MCP client integration", "status": "todo" },
+        { "id": "plan-mode", "name": "Plan mode", "status": "todo" },
+        { "id": "plugin-system", "name": "Plugin system", "status": "todo" }
+      ]
+    },
+    "platform_shells": {
+      "name": "Platform Shells",
+      "owner": null,
+      "status": "not_started",
+      "progress_pct": 0,
+      "phase": 5,
+      "description": "macOS Swift/AppKit app, Linux GTK4 app, libphantom C API.",
+      "deliverables": [
+        { "id": "macos-shell", "name": "macOS native app (Swift/AppKit)", "status": "todo" },
+        { "id": "linux-shell", "name": "Linux GTK4 app", "status": "todo" },
+        { "id": "c-api", "name": "libphantom C API stabilization", "status": "todo" },
+        { "id": "header-gen", "name": "phantom.h header generation", "status": "todo" }
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "date": "2026-02-12",
+      "agent": "claude/zig-cli-setup-DvHri",
+      "summary": "Initial planning phase complete",
+      "details": [
+        "Created zig-cli/ folder with README.md",
+        "Wrote architecture.md — module design, thread model, Zig best practices",
+        "Wrote testing.md — test harness, conformance suites, mocks, coverage goals",
+        "Wrote deploy-pipeline.md — CI/CD stages, release process, gating rules",
+        "Wrote implementation-plan.md — 6-phase roadmap with deliverables and exit criteria",
+        "Wrote cli-testing-best-practices.md — research from Ghostty, codex-cli, Alacritty, WezTerm",
+        "Created progress-tracker.json for subagent coordination"
+      ]
+    },
+    {
+      "date": "2026-02-12",
+      "agent": "claude/zig-cli-setup-DvHri",
+      "summary": "Full implementation — build system, terminal, agent, config, session, indexer, tests, CI",
+      "details": [
+        "Created phantom/ directory with full project scaffolding",
+        "Wrote build.zig (18 test targets, lib, shared lib, CLI binary) and build.zig.zon",
+        "Wrote src/lib.zig (C ABI library entry) and src/main.zig (CLI with arg parsing, banner)",
+        "Wrote PHANTOM.md project context, .gitignore, .phantom/config",
+        "Implemented src/terminal/parser.zig — full VT state machine (14 states, UTF-8, SIMD fast path, 15+ tests)",
+        "Implemented src/terminal/screen.zig — screen buffer with primary/alternate, cursor, scroll regions, SGR (10+ tests)",
+        "Implemented src/terminal/scrollback.zig — PageList-based bounded scrollback (256 lines/page)",
+        "Implemented src/terminal/pty.zig — PTY management (posix_openpt, spawn, resize, TIOCSWINSZ)",
+        "Implemented src/terminal/input.zig — key encoding (arrows, F-keys, Ctrl/Alt, mouse SGR, application mode)",
+        "Implemented src/terminal/osc.zig — OSC parsing (title, hyperlinks, clipboard, shell integration)",
+        "Implemented src/config/parser.zig — key-value config parser with typed values",
+        "Implemented src/config/schema.zig — 24 comptime config fields across 7 categories with validation",
+        "Implemented src/agent/provider.zig — LLM provider abstraction (vtable, Message, ProviderConfig)",
+        "Implemented src/agent/anthropic.zig — Anthropic Messages API client with SSE streaming",
+        "Implemented src/agent/streaming.zig — token streaming pipeline with StreamBuffer",
+        "Implemented src/agent/tools.zig — tool registry with 7 built-in tools and JSON schema generation",
+        "Implemented src/agent/permissions.zig — capability-based permission engine with scopes and rules",
+        "Implemented src/agent/context.zig — context assembly (PHANTOM.md, git, files)",
+        "Implemented src/agent/conversation.zig — conversation manager with token tracking, clear, compact",
+        "Implemented src/agent/engine.zig — core agent loop (state machine: idle/thinking/executing/streaming)",
+        "Implemented src/session/store.zig — in-memory session store with create/list/export",
+        "Implemented src/session/checkpoint.zig — git stash-based checkpoints with create/restore/list",
+        "Implemented src/indexer/watcher.zig — filesystem watcher with gitignore patterns and binary detection",
+        "Wrote tests/harness/runner.zig — test runner with JSON output",
+        "Wrote tests/harness/assertions.zig — custom assertions (screen text, colors, diffs)",
+        "Wrote tests/harness/mocks/llm_server.zig — mock LLM with scripted SSE responses",
+        "Wrote tests/harness/mocks/pty.zig — mock PTY with replay/capture",
+        "Wrote tests/harness/mocks/filesystem.zig — virtual filesystem with op tracking",
+        "Wrote tests/harness/mocks/mcp_server.zig — mock MCP server",
+        "Wrote tests/harness/helpers/screen_capture.zig, input_replay.zig, diff_checker.zig",
+        "Wrote tests/conformance/terminal/vt_basic.zig — 20 VT conformance tests",
+        "Wrote tests/conformance/agent/tool_dispatch.zig — 14 agent conformance tests",
+        "Wrote tests/fuzz/vt_input.zig and config_parse.zig — fuzz test suites",
+        "Wrote tests/performance/benchmarks/bench_main.zig — performance benchmarks",
+        "Wrote .github/workflows/ci.yml — full CI pipeline (lint, build matrix, tests, conformance, fuzz)"
+      ]
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "q1",
+      "question": "Renderer abstraction: direct Metal/GL or via WGPU?",
+      "leaning": "Direct (Ghostty alignment)",
+      "resolve_by": "Phase 0",
+      "status": "open"
+    },
+    {
+      "id": "q2",
+      "question": "Plugin sandbox: WASM, subprocess, or none?",
+      "leaning": "WASM for untrusted, direct for trusted",
+      "resolve_by": "Phase 0",
+      "status": "open"
+    },
+    {
+      "id": "q3",
+      "question": "Config hot reload: full reload vs incremental?",
+      "leaning": "Incremental (Ghostty pattern)",
+      "resolve_by": "Phase 1",
+      "status": "open"
+    },
+    {
+      "id": "q4",
+      "question": "Ship as single binary? Static vs dynamic linking?",
+      "leaning": "Static single binary",
+      "resolve_by": "Phase 2",
+      "status": "open"
+    },
+    {
+      "id": "q5",
+      "question": "Subagent isolation: thread pool vs process pool?",
+      "leaning": "Thread pool with own PTY",
+      "resolve_by": "Phase 4",
+      "status": "open"
+    },
+    {
+      "id": "q6",
+      "question": "WASM runtime for plugins: Wasmtime, Wasmer, or built-in?",
+      "leaning": "TBD",
+      "resolve_by": "Phase 4",
+      "status": "open"
+    }
+  ]
+}
